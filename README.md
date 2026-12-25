@@ -1,10 +1,10 @@
 # 绯龙斩月 2.0 · 九号 5 寸 TFT 仪表全主题归档
 
-> **Ninebot TFT (025F / V2.5.15) · FLOW15 v3.8.0 全主题修复版 & 安卓刷写工具（通用脱敏公开版）**
+> **Ninebot TFT (025F / V2.5.15) · FLOW15 v3.9.0 全主题修复版 & 安卓刷写工具（通用脱敏公开版）**
 >
 > 平台：**BES2003**（Cortex-M33 AP + 双核 Cortex-A7，NuttX + LVGL）
 > 适用设备：九号（Segway-Ninebot）**5 寸 TFT 彩色仪表 D2X5（`0x025C` / `0x025F` · V2.5.15）**
-> 当前最新：**[`v1.4.30-drg-full-11`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.30-drg-full-11)**（支持 App 启动自动检查云更新与弹窗展示更新内容）
+> 当前最新：**[`v1.4.31-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.31-drg-full-12)**（支持 App 启动自动检查云更新与弹窗展示更新内容）
 
 ---
 
@@ -18,9 +18,9 @@
 
 ## 二、下载与平台兼容性
 
-> **一键下载**：前往 **[Releases · `v1.4.30-drg-full-11`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.30-drg-full-11)** 下载安装包与全部成品文件。
+> **一键下载**：前往 **[Releases · `v1.4.31-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.31-drg-full-12)** 下载安装包与全部成品文件。
 >
-> 安卓 APK **已内置** `025F` 原厂救砖包、`drg-full-11`（`v3.8.0`）固件、`drg_live.bin` 实况包以及全部 6 个主题包（高达 RX-0、EVA-02、Chiikawa 白昼/星夜、绯龙斩月 2.0、KTM 赛道 Big 2.2），**手机端只需安装 1 个 APK 即可完成全部操作**。
+> 安卓 APK **已内置** `025F` 原厂救砖包、`drg-full-12`（`v3.9.0`）固件、`drg_live.bin` 实况包以及全部 6 个主题包（高达 RX-0、EVA-02、Chiikawa 白昼/星夜、绯龙斩月 2.0、KTM 赛道 Big 2.2），**手机端只需安装 1 个 APK 即可完成全部操作**。
 
 ### 支持主题与槽位分配
 
@@ -28,7 +28,7 @@
 | :---: | --- | --- | ---: | --- |
 | `0` | 高达 RX-0 典藏版 | `gundam.ftpk` | `567.8 KiB` | 独立槽位，可与其它主题共存 |
 | `1` | EVA-02 NERV / MAGI | `eva02.ftpk` | `598.8 KiB` | 纯原版座舱（无人物贴图），独立槽位 |
-| `2` | Chiikawa 人鱼岛白昼 | `chiikawa_day.ftpk` | `731.8 KiB` | `drg-full-11` 已解锁，独立槽位 |
+| `2` | Chiikawa 人鱼岛白昼 | `chiikawa_day.ftpk` | `731.8 KiB` | `drg-full-12` 已解锁，独立槽位 |
 | `3` | 绯龙斩月 2.0 精简包 | `dragon_moon.ftpk` | `714.5 KiB` | 与星夜**共用槽位 3**，互推覆盖；配合 `drg_live.bin` 显示实况动效 |
 | `3` | Chiikawa 人鱼岛星夜 | `chiikawa_night.ftpk` | `744.0 KiB` | 与绯龙**共用槽位 3**，切换回绯龙时重推绯龙精简包即可（`drg_live.bin` 不丢失） |
 | `4` | KTM 赛道 Big 2.2 | `ktm_track.ftpk` | `128.1 KiB` | 橙色大数字赛道仪表，独立槽位不冲突 |
@@ -38,7 +38,7 @@
 
 | 平台 | 支持状态 | 说明 |
 | --- | --- | --- |
-| **Android（8.0 / API 26 及以上）** | ✅ **已支持（推荐）** | 下载 `FLOW-TFT-Flasher-1.4.30-bundled.apk` 直接安装使用；打开自动检查云更新并弹窗展示更新内容。 |
+| **Android（8.0 / API 26 及以上）** | ✅ **已支持（推荐）** | 下载 `FLOW-TFT-Flasher-1.4.31-bundled.apk` 直接安装使用；打开自动检查云更新并弹窗展示更新内容。 |
 | **Apple iOS（iPhone / iPad）** | ⏳ **暂无可安装 `.ipa`** | Safari/WebKit 不支持 Web Bluetooth 与原始 TCP/UDP 套接字；原生 iOS 版需 macOS + Xcode + 苹果开发者 Hotspot 权限编译签名。现阶段建议借一台安卓手机刷入一次，主题永久存入仪表闪存后日常使用不依赖手机。 |
 
 ---
@@ -55,8 +55,8 @@
 
 ### 步骤 1：安装工具与云更新
 
-1. 在 [Releases · `v1.4.30-drg-full-11`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.30-drg-full-11) 下载 **`FLOW-TFT-Flasher-1.4.30-bundled.apk`**（约 `57.2 MiB`）并安装。
-2. 打开 **FLOW / TFT**（左上角显示 `v1.4.30`）：
+1. 在 [Releases · `v1.4.31-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.31-drg-full-12) 下载 **`FLOW-TFT-Flasher-1.4.31-bundled.apk`**（约 `57.2 MiB`）并安装。
+2. 打开 **FLOW / TFT**（左上角显示 `v1.4.31`）：
    - 进入 App 后会自动静默检查本仓库最新 Release（连接仪表热点无互联网时不会弹窗报错）；
    - 若有新版，会弹出**更新弹窗并显示完整更新内容、包体积与 SHA-256**，点击「立即下载 APK」或「打开发布页」即可更新，也可勾选「忽略此版本」；
    - 顶部状态卡片右侧随时提供「检查更新」按钮。
@@ -70,9 +70,9 @@
    - 配对成功后 App 以 `AndroidKeyStore` AES-GCM 加密保存专属 `0x5D` 密钥，后续即使黑屏/关机也可免按 `Auto` 直连刷回原厂救砖包。
 4. 配对后自动读取版本并拉起仪表热点 `DIRECT-xxxx`：系统弹窗提示连接到设备 Wi-Fi 时点击 **「连接 / 始终允许」**，若提示无互联网**不要切回流量或家里 Wi-Fi**。
 
-### 步骤 3：刷入 `025F` 全主题修复版 `drg-full-11`
+### 步骤 3：刷入 `025F` 全主题修复版 `drg-full-12`
 
-1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 2.0 全主题修复版（drg-full-11 / v3.8.0）`**。
+1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 2.0 全主题修复版（drg-full-12 / v3.9.0）`**。
    - ⚠️ **不要误选官方原厂救砖包 `Ninebot_TFT_025F_original_recovery.bin`**（原厂固件没有 UDP `:16869` 主题服务，选它刷入后推主题会出现 `Poll timed out`）。
 2. 核对摘要与 SHA-256，勾选确认核对。
 3. 速度模式建议默认 `TURBO`；若出现较多重传可切换 `STANDARD` 或 `SAFE`。
@@ -81,7 +81,7 @@
 ### 步骤 4：推送主题与实况动效
 
 1. 重启亮屏后重新连接车辆并接通仪表 Wi-Fi 热点。
-2. 在 **`02 · Wi-Fi 极速推主题`** 点击 **「探测主题引擎状态」**，确认显示 `FLOW15 引擎 v3.8.0` 及 `/data` 剩余空间。
+2. 在 **`02 · Wi-Fi 极速推主题`** 点击 **「探测主题引擎状态」**，确认显示 `FLOW15 引擎 v3.9.0` 及 `/data` 剩余空间。
 3. 推送绯龙斩月：
    - **推荐**：点 **「一键装齐（精简包 → 实况）」**，自动先推 `dragon_moon.ftpk`（槽位 3），间隔 `1.8s` 后再推 `drg_live.bin`（6.30 MiB）。
    - **分步**：先推槽位 3 绯龙精简包，完成后再推 `drg_live.bin`。
@@ -101,7 +101,7 @@
 
 | 现象 / 报错 | 原因 | 解决办法 |
 | --- | --- | --- |
-| 探测或推主题报 `Poll timed out` | 当前仪表运行的是官方原厂 025F 固件（无 UDP `:16869` 主题服务） | 先在 `03` 卡片选择并刷入 **`drg-full-11`**，重启后再推主题 |
+| 探测或推主题报 `Poll timed out` | 当前仪表运行的是官方原厂 025F 固件（无 UDP `:16869` 主题服务） | 先在 `03` 卡片选择并刷入 **`drg-full-12`**，重启后再推主题 |
 | 扫描不到车 / 一连就超时 | 「九号出行」后台占用了 BLE 单连接槽位，或停在开机密码页 | 强停「九号出行」；输入开机密码进入主界面后再连接 |
 | 按 `Auto` 键没反应（跳数字） | 当前停留在开机密码页面 | 完成密码解锁进入仪表首页后再点配对 |
 | `Wi-Fi` 连上后自动断开 | 手机系统自动切回流量/家里 Wi-Fi | 弹窗选「保持连接/始终允许」，或暂关「WLAN 助理/智能切换」 |
@@ -116,8 +116,8 @@
 
 | 文件 | 大小（Bytes） | SHA-256 | 所在位置 |
 | --- | ---: | --- | --- |
-| `FLOW-TFT-Flasher-1.4.30-bundled.apk` | `59,947,384` | `aa3af5d9733131bcfc9025ec5e1bd5b1fa92cb31f50968e15e2ac725326e3bcc` | Release |
-| `Ninebot_TFT_025F_FLOW15_DRG_FULL_11.bin` | `4,197,824` | `f3602f816442e64d2c59e1f5d1f46f4c38747b48f750429fcfc28cf1bd11a4f9` | Release（APK 已内置） |
+| `FLOW-TFT-Flasher-1.4.31-bundled.apk` | `59,947,384` | `3431806d5ef48e08da86c4d896beedee287ab1f4596a9cb8e704e78ac0166610` | Release |
+| `Ninebot_TFT_025F_FLOW15_DRG_FULL_12.bin` | `4,198,976` | `ad4182248bfcfbe9cadb0210ab3ecaa3ab13fba5640114ef0de0824c302ffda1` | Release（APK 已内置） |
 | `dragon_moon.ftpk` | `731,677` | `df66c2c87d74e05376f917872526b4649927de9a9dbb4ae96d0050474a1f9f7e` | `themes/` & Release（APK 已内置） |
 | `drg_live.bin` | `6,604,188` | `61174a62cf95954a580551a85220813449582d70723d957b38afe5f58fea2ee0` | Release（APK 已内置） |
 | `ktm_track.ftpk` | `131,195` | `be80f96f1149e29a1d2573f501df4041cfd828c187dc41ddc8ada9ae5b92033c` | Release（APK 已内置） |
@@ -132,6 +132,9 @@
 ---
 
 ## 六、更新记录
+
+### `v1.4.31` + `drg-full-12`（2026-12-25）
+- **彻底修复区块黑屏与闪屏**：`scanout.inc` 缓存同步由误丢弃脏像素的 `DCIMVAC`（`up_invalidate_dcache`）改为 **`up_clean_dcache`（`DCCMVAC`/`DCCSW` + `dsb sy`）** 并移除全屏 `INT_LOCK`；`drg_live` 全量缓冲及底图迁入 Main SRAM、等待开机 `fbmem` 释放后启动，新增 90 帧逐帧 CRC32、双遍跨度校验与连续失败自动回退精简包；充电直刷补 `invalidate(1×1)`。
 
 ### `v1.4.30` + `drg-full-11`（2026-12-25）
 - 实况推送升级逐包 IEEE CRC32（`OP_DATA2`）、Main SRAM 64B 对齐 `8 KB` 批量写入及写前后防篡改校验（错误码 `15`），解决 `0x3824C642` CRC 失败并大幅减少 `rpmsgfs` 调用。

@@ -4,7 +4,7 @@
 >
 > 平台：**BES2003**（Cortex-M33 AP + 双核 Cortex-A7，NuttX + LVGL）
 > 适用设备：九号（Segway-Ninebot）**5 寸 TFT 彩色仪表 D2X5（`0x025C` / `0x025F` · V2.5.15）**
-> 当前最新：**[`v1.4.32-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.32-drg-full-12)**（支持 App 启动自动检查云更新与弹窗展示更新内容）
+> 当前最新：**[`v1.4.33`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.33)**（仅更新安卓 App 至 `v1.4.33`；固件 `drg-full-12` / `v3.9.0` 与 iOS `v1.4.32` 保持冻结未更新）
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## 二、下载与平台兼容性
 
-> **一键下载**：前往 **[Releases · `v1.4.32-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.32-drg-full-12)** 下载安装包与全部成品文件。
+> **一键下载**：前往 **[Releases · `v1.4.33`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.33)** 下载安装包与全部成品文件。
 >
 > - **Android APK** **已内置** `025F` 原厂救砖包、`drg-full-12`（`v3.9.0`）固件、`drg_live.bin` 实况包以及全部 6 个主题包，只需安装 1 个 APK 即可完成全部操作。
 > - **iOS `.ipa`** **已内置** `drg-full-12`（`v3.9.0`）固件、`drg_live.bin` 实况包及全部 6 个主题包（如需刷回原厂救砖包，可在 App 内点「导入本地 `.bin`」导入外部文件）。
@@ -39,7 +39,7 @@
 
 | 平台 | 支持状态 | 安装包与说明 |
 | --- | --- | --- |
-| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.32-bundled.apk` 直接安装；打开自动检查云更新并弹窗展示更新内容。 |
+| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.33-bundled.apk` 直接安装；采用 3 页签简洁分页 UI（连接与刷入 / 主题管理 / 内存管理），支持九号车型识别过滤、车辆保存一键直连、独立内存管理与自动云更新。 |
 | **Apple iOS（15.0 及以上）** | ✅ **已适配（原生 SwiftUI 公测版）** | 提供 3 种 `.ipa`（均需侧载 / 巨魔 / 证书签装）：<br>• **`adhoc-hotspot.ipa`**：已封入 `HotspotConfiguration` 权限（适合 **TrollStore 巨魔** 或支持热点权限的证书，可一键加入车机热点）。<br>• **`adhoc.ipa`**：通用 Ad-hoc 签包（无热点权限时自动复制密码并跳转系统 Wi-Fi）。<br>• **`unsigned.ipa`**：未签名包（供 Sideloadly / AltStore / SideStore / 爱思助手 / 个人开发者证书重签）。<br>*注：iOS 版已完成 CI 核心协议单测与编译签名验证，真机 BLE/Wi-Fi 与实车刷入仍待更多车友实测反馈。* |
 
 ---
@@ -59,8 +59,8 @@
 ### A. Android（安卓）使用教程
 
 #### 1. 安装工具与云更新
-1. 在 [Releases · `v1.4.32-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.32-drg-full-12) 下载 **`FLOW-TFT-Flasher-1.4.32-bundled.apk`**（约 `57.2 MiB`）并安装。
-2. 打开 **FLOW / TFT**（左上角显示 `v1.4.32`）：
+1. 在 [Releases · `v1.4.33`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.33) 下载 **`FLOW-TFT-Flasher-1.4.33-bundled.apk`**（约 `57.2 MiB`）并安装。
+2. 打开 **FLOW / TFT**（左上角显示 `v1.4.33`；界面分为 **连接与刷入 / 主题管理 / 内存管理** 3 个页签）：
    - 进入 App 后会自动静默检查本仓库最新 Release（连接仪表热点无互联网时不会弹窗报错）；
    - 若有新版，会弹出**更新弹窗并显示完整更新内容、包体积与 SHA-256**，点击「立即下载 APK」或「打开发布页」即可更新，也可勾选「忽略此版本」；
    - 顶部状态卡片右侧随时提供「检查更新」按钮。
@@ -68,13 +68,13 @@
 
 #### 2. 自动扫描连接车辆 & 保存密钥
 1. 确保车辆**正常开机亮屏**且「九号出行」已**强行停止**。
-2. 点击 **「扫描附近车辆（BLE）」**，点击自己车辆的广播名（也支持「按地址直连车辆」手动输入 BLE MAC）。
+2. 点击 **「扫描附近车辆（BLE）」**（默认自动识别九号车型特征并过滤周围杂项蓝牙），点击自己车辆的广播名（也支持「按地址直连车辆」手动输入 BLE MAC）。首次连接后车辆信息将保存在本地，支持自定义备注名并在下次首页一键直连。
 3. 保持勾选 **「记住本车密钥」**，按车把 **`Auto` 确认键**完成配对。
    - 配对成功后 App 以 `AndroidKeyStore` AES-GCM 加密保存专属 `0x5D` 密钥，后续即使黑屏/关机也可免按 `Auto` 直连刷回原厂救砖包。
 4. 配对后自动读取版本并拉起仪表热点 `DIRECT-xxxx`：系统弹窗提示连接到设备 Wi-Fi 时点击 **「连接 / 始终允许」**，若提示无互联网**不要切回流量或家里 Wi-Fi**。
 
 #### 3. 刷入 `025F` 全主题修复版 `drg-full-12`
-1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 2.0 全主题修复版（drg-full-12 / v3.9.0）`**。
+1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 2.0 全主题修复版（drg-full-12 / v3.9.0）`**（旧版 `025C` 历史固件默认折叠，界面更简洁）。
    - ⚠️ **不要误选官方原厂救砖包 `Ninebot_TFT_025F_original_recovery.bin`**（原厂固件没有 UDP `:16869` 主题服务，选它刷入后推主题会出现 `Poll timed out`）。
 2. 核对摘要与 SHA-256，勾选确认核对。
 3. 速度模式建议默认 `TURBO`；若出现较多重传可切换 `STANDARD` 或 `SAFE`。
@@ -88,7 +88,7 @@
    - **分步**：先推槽位 3 绯龙精简包，完成后再推 `drg_live.bin`。
 4. 推送其他主题：直接点击对应的 **高达 / EVA-02 / Chiikawa 白昼 / Chiikawa 星夜 / KTM 赛道 2.2** 按钮即可。
    - 注意：槽位 3 由 **绯龙斩月** 与 **Chiikawa 星夜** 共用，互推会覆盖对方；若需切回绯龙，重新推送绯龙精简包即可（`drg_live.bin` 不会丢失）。
-5. 仪表内「设置 → 切换主题」可随时切换或删除主题；驻车 P 挡首页双击确认键也可快捷热切。
+5. 仪表内「设置 → 切换主题」可随时切换或删除主题；驻车 P 挡首页双击确认键也可快捷热切。在 App 独立 **「内存管理」** 页也可免更新固件实时查看 `/data` 空间与 `/data/flow_themes` 内容，支持逐项删除及一键清理固件残留/恢复原厂。
 
 #### 5. 黑屏 / 关机救砖
 1. 强行停止「九号出行」。
@@ -102,7 +102,7 @@
 > 原生 SwiftUI 版（`iOS 15.0+`）通过 POSIX BSD Socket 直连车机无外网 Wi-Fi（规避 `Network.framework` 路由异常），核心协议层已完成 `OP_DATA2` 逐包 CRC32、Encryption2 与 Keychain 密钥持久化适配。
 
 #### 1. 下载并安装 `.ipa`
-前往 [Releases · `v1.4.32-drg-full-12`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.32-drg-full-12) 按你的安装方式选择：
+前往 [Releases · `v1.4.33`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.33)（iOS 客户端本次保持 `v1.4.32` 未改动，已一并附带）按你的安装方式选择：
 - **TrollStore（巨魔）**：下载 **`FLOW-TFT-Flasher-1.4.32-adhoc-hotspot.ipa`** 直接导入安装（支持一键自动加入车机热点）。
 - **个人开发者证书（含 Hotspot 权限）**：下载 **`adhoc-hotspot.ipa`** 用签名工具重签安装。
 - **免费 Apple ID / 侧载工具（Sideloadly / AltStore / SideStore / 爱思助手等）**：下载 **`FLOW-TFT-Flasher-1.4.32-unsigned.ipa`** 或 **`FLOW-TFT-Flasher-1.4.32-adhoc.ipa`** 重签安装（无热点权限也可正常使用，只是连车机 Wi-Fi 改为自动复制密码 + 跳系统设置手动连接）。
@@ -160,7 +160,7 @@
 
 | 文件 | 大小（Bytes） | SHA-256 | 所在位置 |
 | --- | ---: | --- | --- |
-| `FLOW-TFT-Flasher-1.4.32-bundled.apk` | `59,959,672` | `75e34e2f46b232f2399f4c25c4429532f3ba445eb7f055df0f2ceab74481fc08` | Release（Android） |
+| `FLOW-TFT-Flasher-1.4.33-bundled.apk` | `59,976,056` | `3062a0b83cc147fe95aada43e7be5c4e769803526d50eb4a939790500496d57b` | Release（Android） |
 | `FLOW-TFT-Flasher-1.4.32-unsigned.ipa` | `13,970,469` | `3c3e23f45b75221a1769152bde3c067b1571e7a99f51c822b5e585988149205a` | Release（iOS 未签名） |
 | `FLOW-TFT-Flasher-1.4.32-adhoc.ipa` | `13,983,220` | `5a942b9bb860fbf4026cc89e5e9fd8301a153f676552a7e3b311853e6779e987` | Release（iOS 通用 Ad-hoc） |
 | `FLOW-TFT-Flasher-1.4.32-adhoc-hotspot.ipa` | `13,983,560` | `57a8a189b31a957c8548c13827dfc2825856dc8d26c1cb002c970405c5647a3f` | Release（iOS 含热点权限） |
@@ -172,13 +172,21 @@
 | `eva02.ftpk` | `613,214` | `c5bf8e6f13b1bc39c50d7c803eda768284a8f358711c8857045a1335c133d66d` | Release（APK / IPA 已内置） |
 | `chiikawa_day.ftpk` | `749,393` | `73fdd575d4e142a751b8a7bfd345ebe0437c7c64da544bbe328a6208d1c22a93` | Release（APK / IPA 已内置） |
 | `chiikawa_night.ftpk` | `761,848` | `0232484a532928566a5b8b511bb341a293f8e28e37adf9ebc34eddc7da5a1cda` | Release（APK / IPA 已内置） |
-| `SHA256SUMS.txt` | `785` | 以上原 9 项（APK + 固件 + 7 资源）校验清单 | Release |
+| `SHA256SUMS.txt` | `1,087` | 以上全部 12 项成品文件校验清单 | Release |
 
 > 本公开归档**不包含源代码**，所有二进制成品统一挂在 GitHub Releases。
 
 ---
 
 ## 六、更新记录
+
+### `v1.4.33`（2026-12-26 · 仅更新安卓 App，固件保持 `drg-full-12` 冻结）
+- **3 页签简洁分页 UI**：拆分为「连接与刷入」「主题管理」「内存管理」3 个独立页签，旧版 `025C` 历史固件默认折叠，降低误选与首屏复杂度。
+- **独立「内存管理」页**：免更新固件实时查看 `/data` 空间与 `/data/flow_themes` 内容，支持逐项删除主题以及一键清理固件残留/恢复原厂。
+- **九号车型自动识别与杂项蓝牙过滤**：默认识别九号车型蓝牙特征并过滤周围无关蓝牙设备，减少选错概率。
+- **已保存车辆一键直连**：车辆信息本地保存并支持自定义备注名，下次打开首页即可一键直连。
+- **修复 Wi-Fi OTA 极速模式偶发中断**：针对 `WRITE status=3` 序号失步自动回退序号、关闭合并并降速续传。
+- *说明：本次仅升级安卓端 App，固件（`Ninebot_TFT_025F_FLOW15_DRG_FULL_12.bin`）、全部 6 个主题包、`drg_live.bin` 与 iOS 端（`v1.4.32`）均保持冻结未更新。*
 
 ### `v1.4.32` + `drg-full-12`（2026-12-25）
 - **内置「动态主题 5 步操作引导」与完整离线教程（Android & iOS 双端）**：实时识别认证/热点/引擎版本/槽位 3 精简包/实况包/`/data` 剩余空间，高亮当前待办并提供一键跳转/执行（低空间预警、缺槽位 3 补推提醒）；内置 6 章节图文说明与报错速查。
@@ -203,7 +211,7 @@
 
 ## 七、验证边界说明
 
-- **Android / 固件已完成**：主机 195 项核心测试（含云更新 JSON/URL 校验与本地回环 HTTP）、APK 签名/`zipalign` 校验、QEMU 全 6 主题骑行态与充放电回切验证（`0` 崩溃）。
+- **Android / 固件已完成**：主机 192 项核心与回环测试及全部静态检查 PASS（含云更新、3 页签 UI、车辆保存、蓝牙过滤、内存管理与 `status=3` 恢复检查）、APK 签名/`zipalign` 校验、QEMU 全 6 主题骑行态与充放电回切验证（`0` 崩溃）。
 - **iOS 已完成**：`FlowFlasherCore` 9 项 XCTest 单元测试（Encryption2/TEA/CRC32/FTPK/OTA/OP_DATA2/云更新）、XcodeGen + `iphoneos arm64` Release 编译、签名与 8 项内置资源封包校验。
 - **待实车反馈**：QEMU 不含真实 Wi-Fi / `usrsock_rpmsg` 驱动、看门狗复位与部分车型物理叠加层；**iPhone 真机 BLE / Wi-Fi 热点加入与实车刷入尚未完成实测**，欢迎反馈日志协助完善。
 

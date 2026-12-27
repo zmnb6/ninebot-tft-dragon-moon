@@ -4,7 +4,7 @@
 >
 > 平台：**BES2003**（Cortex-M33 AP + 双核 Cortex-A7，NuttX + LVGL）
 > 适用设备：九号（Segway-Ninebot）**5 寸 TFT 彩色仪表 D2X5（`0x025C` / `0x025F` · V2.5.15）**
-> 当前最新：**[`v1.4.34`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.34)**（Android & iOS 双端同步更新至 `v1.4.34`，内置 `025F` 60Hz 丝滑版固件 `v32-pclk28-accel`）
+> 当前最新：**[`v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)**（热修版：修复 `v1.4.34` 内置 `025F v32` 固件 ZIP 中央目录偏移校验报错；Android & iOS 双端同步更新）
 
 ---
 
@@ -18,12 +18,12 @@
 
 ## 二、下载与平台兼容性
 
-> **一键下载**：前往 **[Releases · `v1.4.34`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.34)** 下载安装包与全部成品文件（或使用下方直链）：
+> **一键下载**：前往 **[Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)** 下载安装包与全部成品文件（或使用下方直链）：
 >
-> - [Android · `FLOW-TFT-Flasher-1.4.34-bundled.apk`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.34/FLOW-TFT-Flasher-1.4.34-bundled.apk)
-> - [iOS · `FLOW-TFT-Flasher-1.4.34-adhoc-hotspot.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.34/FLOW-TFT-Flasher-1.4.34-adhoc-hotspot.ipa)（巨魔 / 含热点权限证书）
-> - [iOS · `FLOW-TFT-Flasher-1.4.34-adhoc.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.34/FLOW-TFT-Flasher-1.4.34-adhoc.ipa)（通用 Ad-hoc）
-> - [iOS · `FLOW-TFT-Flasher-1.4.34-unsigned.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.34/FLOW-TFT-Flasher-1.4.34-unsigned.ipa)（未签名重签包）
+> - [Android · `FLOW-TFT-Flasher-1.4.35-bundled.apk`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-bundled.apk)
+> - [iOS · `FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa)（巨魔 / 含热点权限证书）
+> - [iOS · `FLOW-TFT-Flasher-1.4.35-adhoc.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-adhoc.ipa)（通用 Ad-hoc）
+> - [iOS · `FLOW-TFT-Flasher-1.4.35-unsigned.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-unsigned.ipa)（未签名 / 全能签重签包）
 >
 > - **Android APK** **已内置** `025F` 原厂救砖包、`025F 60Hz 丝滑版 v32`（`v32-pclk28-accel`）固件、`drg_live.bin` 实况包以及全部 6 个主题包，只需安装 1 个 APK 即可完成全部操作。
 > - **iOS `.ipa`** **已内置** `025F 60Hz 丝滑版 v32`（`v32-pclk28-accel`）固件、`drg_live.bin` 实况包及全部 6 个主题包（如需刷回原厂救砖包，可在 App 内点「导入本地 `.bin`」导入外部文件）。
@@ -44,7 +44,7 @@
 
 | 平台 | 支持状态 | 安装包与说明 |
 | --- | --- | --- |
-| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.34-bundled.apk` 直接安装；内置 `025F 60Hz v32` 固件，采用 3 页签简洁分页 UI（连接与刷入 / 主题管理 / 内存管理），支持九号车型识别过滤、车辆保存一键直连、独立内存管理与自动云更新。 |
+| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.35-bundled.apk` 直接安装；内置 `025F 60Hz v32` 固件，采用 3 页签简洁分页 UI（连接与刷入 / 主题管理 / 内存管理），支持九号车型识别过滤、车辆保存一键直连、独立内存管理与自动云更新。 |
 | **Apple iOS（15.0 及以上）** | ✅ **已适配（原生 SwiftUI 公测版）** | 提供 3 种 `.ipa`（均需侧载 / 巨魔 / 证书签装）：<br>• **`adhoc-hotspot.ipa`**：已封入 `HotspotConfiguration` 权限（适合 **TrollStore 巨魔** 或支持热点权限的证书，可一键加入车机热点）。<br>• **`adhoc.ipa`**：通用 Ad-hoc 签包（无热点权限时自动复制密码并跳转系统 Wi-Fi）。<br>• **`unsigned.ipa`**：未签名包（供 Sideloadly / AltStore / SideStore / 爱思助手 / 个人开发者证书重签）。<br>*注：iOS 版已完成 CI 核心协议单测与编译签名验证，真机 BLE/Wi-Fi 与实车刷入仍待更多车友实测反馈。* |
 
 ---
@@ -54,7 +54,7 @@
 ### ⚡ 旧版 FLOW15 直接覆盖升级 `60Hz v32`（4 步速览）
 
 > 已刷过旧版 FLOW15（如 `drg-full-5`～`drg-full-12`）的车辆**无需回退原厂，也无需重推任何主题包**：
-> 1. **连接车辆并读取版本**：强停「九号出行」后打开 `v1.4.34` 连接车辆，确认仪表型号为 `025F`。
+> 1. **连接车辆并读取版本**：强停「九号出行」后打开 `v1.4.35` 连接车辆，确认仪表型号为 `025F`。
 > 2. **选择 `60Hz v32` 固件**：接通仪表热点后，在刷写区选择内置 **`025F 绯龙斩月 60Hz 丝滑版（v32-pclk28-accel）`**（iOS 点 **「选内置 60Hz v32」**）。
 > 3. **直接覆盖刷写**：核对摘要后开始写入（保持亮屏、勿切走 App），等待进度条至 100%。
 > 4. **重启即用**：仪表自动校验重启后即进入 60Hz 丝滑 UI（原已推送主题直接保留；仅在实况动画异常时补推一次 `drg_live.bin`）。
@@ -72,8 +72,8 @@
 ### A. Android（安卓）使用教程
 
 #### 1. 安装工具与云更新
-1. 在 [Releases · `v1.4.34`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.34) 下载 **`FLOW-TFT-Flasher-1.4.34-bundled.apk`**（约 `57.2 MiB`）并安装。
-2. 打开 **FLOW / TFT**（左上角显示 `v1.4.34`；界面分为 **连接与刷入 / 主题管理 / 内存管理** 3 个页签）：
+1. 在 [Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35) 下载 **`FLOW-TFT-Flasher-1.4.35-bundled.apk`**（约 `57.2 MiB`）并安装。
+2. 打开 **FLOW / TFT**（左上角显示 `v1.4.35`；界面分为 **连接与刷入 / 主题管理 / 内存管理** 3 个页签）：
    - 进入 App 后会自动静默检查本仓库最新 Release（连接仪表热点无互联网时不会弹窗报错）；
    - 若有新版，会弹出**更新弹窗并显示完整更新内容、包体积与 SHA-256**，点击「立即下载 APK」或「打开发布页」即可更新，也可勾选「忽略此版本」；
    - 顶部状态卡片右侧随时提供「检查更新」按钮。
@@ -115,10 +115,10 @@
 > 原生 SwiftUI 版（`iOS 15.0+`）通过 POSIX BSD Socket 直连车机无外网 Wi-Fi（规避 `Network.framework` 路由异常），核心协议层已完成 `OP_DATA2` 逐包 CRC32、Encryption2 与 Keychain 密钥持久化适配。
 
 #### 1. 下载并安装 `.ipa`
-前往 [Releases · `v1.4.34`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.34)（Android 与 iOS 均已同步升级至 `v1.4.34`）按你的安装方式选择：
-- **TrollStore（巨魔）**：下载 **`FLOW-TFT-Flasher-1.4.34-adhoc-hotspot.ipa`** 直接导入安装（支持一键自动加入车机热点）。
+前往 [Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)（Android 与 iOS 均已同步升级至 `v1.4.35`）按你的安装方式选择：
+- **TrollStore（巨魔）**：下载 **`FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa`** 直接导入安装（支持一键自动加入车机热点）。
 - **个人开发者证书（含 Hotspot 权限）**：下载 **`adhoc-hotspot.ipa`** 用签名工具重签安装。
-- **免费 Apple ID / 侧载工具（Sideloadly / AltStore / SideStore / 爱思助手等）**：下载 **`FLOW-TFT-Flasher-1.4.34-unsigned.ipa`** 或 **`FLOW-TFT-Flasher-1.4.34-adhoc.ipa`** 重签安装（无热点权限也可正常使用，只是连车机 Wi-Fi 改为自动复制密码 + 跳系统设置手动连接）。
+- **免费 Apple ID / 侧载工具（全能签 / Sideloadly / AltStore / SideStore / 爱思助手等）**：下载 **`FLOW-TFT-Flasher-1.4.35-unsigned.ipa`** 或 **`FLOW-TFT-Flasher-1.4.35-adhoc.ipa`** 重签安装（无热点权限也可正常使用，只是连车机 Wi-Fi 改为自动复制密码 + 跳系统设置手动连接）。
 - 侧载安装后，如系统提示「未受信任的开发者」，请前往 **「设置 → 通用 → VPN 与设备管理」** 信任对应描述文件；iOS 16+ 需开启「开发者模式」。
 
 #### 2. 首次打开授权
@@ -173,11 +173,11 @@
 
 | 文件 | 大小（Bytes） | SHA-256 | 所在位置 |
 | --- | ---: | --- | --- |
-| `FLOW-TFT-Flasher-1.4.34-bundled.apk` | `59,988,345` | `d4cfe376bee4c5be02b60b38ed8cc04e88bff9baa45bd9b31e87412684c5f7e6` | Release（Android） |
-| `FLOW-TFT-Flasher-1.4.34-unsigned.ipa` | `13,985,443` | `e5dfd05a7d34907ff43b4532813891b8dc45f02c2e107091aa410388cce8d501` | Release（iOS 未签名） |
-| `FLOW-TFT-Flasher-1.4.34-adhoc.ipa` | `13,998,173` | `5f48744dae27200b7b3cf60fee968aba28b320470d1168309c4c76e97e596d3e` | Release（iOS 通用 Ad-hoc） |
-| `FLOW-TFT-Flasher-1.4.34-adhoc-hotspot.ipa` | `13,998,517` | `fe4dd2f9731da6a4ebdbf6761905c5adbb02a4040a5a38c233952f3467f821ef` | Release（iOS 含热点权限） |
-| `Ninebot_TFT_025F_FLOW15_DRG_60HZ_V32.bin` | `4,213,864` | `7d27c71bef746cad95089558153c9d35043681df7f30ae1fc8c25faa723409d2` | Release（APK / IPA 已内置） |
+| `FLOW-TFT-Flasher-1.4.35-bundled.apk` | `59,988,345` | `82aa23f5966fb5498b232eaa45bb4337a209283635c4d6fc7be8a0269f58bc4e` | Release（Android） |
+| `FLOW-TFT-Flasher-1.4.35-unsigned.ipa` | `13,985,440` | `b54e05dbc87300591b04af7e08bbfc18508737cdb4ff8f7ff1f30634bb2b9d58` | Release（iOS 未签名） |
+| `FLOW-TFT-Flasher-1.4.35-adhoc.ipa` | `13,998,173` | `465d5626788aa689d3dfbdb602782a6dfaaaecff5e54d0e077e83826f66bc249` | Release（iOS 通用 Ad-hoc） |
+| `FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa` | `13,998,514` | `366f32ab930accbd2334172861276e75bb62d5f7f38238624759c04d17dfa1c1` | Release（iOS 含热点权限） |
+| `Ninebot_TFT_025F_FLOW15_DRG_60HZ_V32.bin` | `4,213,864` | `5e8c784f930e1645cb216636396d183fba911584eb573fb278d0e63bb947f779` | Release（APK / IPA 已内置） |
 | `dragon_moon.ftpk` | `731,677` | `df66c2c87d74e05376f917872526b4649927de9a9dbb4ae96d0050474a1f9f7e` | `themes/` & Release（已内置） |
 | `drg_live.bin` | `6,604,188` | `61174a62cf95954a580551a85220813449582d70723d957b38afe5f58fea2ee0` | Release（APK / IPA 已内置） |
 | `ktm_track.ftpk` | `131,195` | `be80f96f1149e29a1d2573f501df4041cfd828c187dc41ddc8ada9ae5b92033c` | Release（APK / IPA 已内置） |
@@ -185,13 +185,18 @@
 | `eva02.ftpk` | `613,214` | `c5bf8e6f13b1bc39c50d7c803eda768284a8f358711c8857045a1335c133d66d` | Release（APK / IPA 已内置） |
 | `chiikawa_day.ftpk` | `749,393` | `73fdd575d4e142a751b8a7bfd345ebe0437c7c64da544bbe328a6208d1c22a93` | Release（APK / IPA 已内置） |
 | `chiikawa_night.ftpk` | `761,848` | `0232484a532928566a5b8b511bb341a293f8e28e37adf9ebc34eddc7da5a1cda` | Release（APK / IPA 已内置） |
-| `SHA256SUMS.txt` | `1,088` | `d1b37fd79bf75c15115439a55f00e58e4c3bb1717cf9c565499e9e1ca70ec5b4` | Release（以上全部 12 项校验清单） |
+| `SHA256SUMS.txt` | `1,088` | `f34778b763651d0a6a706fcd384fef3cee9cad2c50a7a81cbe4a94e10396f753` | Release（以上全部 12 项校验清单） |
 
 > 本公开归档**不包含源代码**，所有二进制成品统一挂在 GitHub Releases。
 
 ---
 
 ## 六、更新记录
+
+### `v1.4.35`（热修版，2026-12-27 · Android & iOS 双端同步）
+- **修复 `v1.4.34` 内置 `025F v32` 固件包校验报错**：修复因 ZIP 中央目录多算 128 字节偏移导致报 **「校验失败：ZIP 中央目录边界错误」** 的问题（内核 0 改动，已通过安卓/苹果校验器实测）。
+- **补齐内置 `025F` 固件单测**：构建测试流程新增调用编译产物 `FirmwareImage.validate()` 直接校验内置 `v32` 与 `025F` 原厂救砖包，防止后续回归。
+- *请直接使用 `v1.4.35` 替代 `v1.4.34`。*
 
 ### `v1.4.34` + `60Hz v32`（`v32-pclk28-accel`，2026-12-27 · Android & iOS 双端同步）
 - **真 60Hz 丝滑 UI（`pclk=28`）+ 30fps 实况壁纸**：UI 刷新提升至 60Hz，保留原版 90 帧 30fps `drg_live.bin` 实况叠加层。

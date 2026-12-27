@@ -1,10 +1,10 @@
 # 绯龙斩月 2.0 · 九号 5 寸 TFT 仪表全主题归档
 
-> **Ninebot TFT (025F / V2.5.15) · 60Hz 丝滑版 (`v32-pclk28-accel`) & 安卓 / 苹果 iOS 双端刷写工具（通用脱敏公开版）**
+> **Ninebot TFT (025F / V2.5.15) · `v32` 丝滑安全版（原厂 `20MHz` 安全时钟） & 安卓 / 苹果 iOS 双端刷写工具（通用脱敏公开版）**
 >
 > 平台：**BES2003**（Cortex-M33 AP + 双核 Cortex-A7，NuttX + LVGL）
 > 适用设备：九号（Segway-Ninebot）**5 寸 TFT 彩色仪表 D2X5（`0x025C` / `0x025F` · V2.5.15）**
-> 当前最新：**[`v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)**（热修版：修复 `v1.4.34` 内置 `025F v32` 固件 ZIP 中央目录偏移校验报错；Android & iOS 双端同步更新）
+> 当前最新：**[`v1.4.36`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.36)**（紧急修复版：恢复原厂 `20MHz` 安全像素时钟，解决 `v1.4.34`/`v1.4.35` 的 `28MHz` 超频实车亮背光黑屏问题；已实车验证亮屏）
 
 ---
 
@@ -18,15 +18,15 @@
 
 ## 二、下载与平台兼容性
 
-> **一键下载**：前往 **[Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)** 下载安装包与全部成品文件（或使用下方直链）：
+> **一键下载**：前往 **[Releases · `v1.4.36`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.36)** 下载安装包与全部成品文件（或使用下方直链）：
 >
-> - [Android · `FLOW-TFT-Flasher-1.4.35-bundled.apk`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-bundled.apk)
-> - [iOS · `FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa)（巨魔 / 含热点权限证书）
-> - [iOS · `FLOW-TFT-Flasher-1.4.35-adhoc.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-adhoc.ipa)（通用 Ad-hoc）
-> - [iOS · `FLOW-TFT-Flasher-1.4.35-unsigned.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.35/FLOW-TFT-Flasher-1.4.35-unsigned.ipa)（未签名 / 全能签重签包）
+> - [Android · `FLOW-TFT-Flasher-1.4.36-bundled.apk`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.36/FLOW-TFT-Flasher-1.4.36-bundled.apk)
+> - [iOS · `FLOW-TFT-Flasher-1.4.36-adhoc-hotspot.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.36/FLOW-TFT-Flasher-1.4.36-adhoc-hotspot.ipa)（巨魔 / 含热点权限证书）
+> - [iOS · `FLOW-TFT-Flasher-1.4.36-adhoc.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.36/FLOW-TFT-Flasher-1.4.36-adhoc.ipa)（通用 Ad-hoc）
+> - [iOS · `FLOW-TFT-Flasher-1.4.36-unsigned.ipa`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/download/v1.4.36/FLOW-TFT-Flasher-1.4.36-unsigned.ipa)（未签名 / 全能签重签包）
 >
-> - **Android APK** **已内置** `025F` 原厂救砖包、`025F 60Hz 丝滑版 v32`（`v32-pclk28-accel`）固件、`drg_live.bin` 实况包以及全部 6 个主题包，只需安装 1 个 APK 即可完成全部操作。
-> - **iOS `.ipa`** **已内置** `025F 60Hz 丝滑版 v32`（`v32-pclk28-accel`）固件、`drg_live.bin` 实况包及全部 6 个主题包（如需刷回原厂救砖包，可在 App 内点「导入本地 `.bin`」导入外部文件）。
+> - **Android APK** **已内置** `025F` 原厂救砖包、`025F v32 丝滑安全版`（`v32-pclk20-accel`，原厂 `20MHz` 安全时钟）固件、`drg_live.bin` 实况包以及全部 6 个主题包，只需安装 1 个 APK 即可完成全部操作。
+> - **iOS `.ipa`** **已内置** `025F v32 丝滑安全版`（`v32-pclk20-accel`，原厂 `20MHz` 安全时钟）固件、`drg_live.bin` 实况包及全部 6 个主题包（如需刷回原厂救砖包，可在 App 内点「导入本地 `.bin`」导入外部文件）。
 
 ### 支持主题与槽位分配
 
@@ -44,20 +44,20 @@
 
 | 平台 | 支持状态 | 安装包与说明 |
 | --- | --- | --- |
-| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.35-bundled.apk` 直接安装；内置 `025F 60Hz v32` 固件，采用 3 页签简洁分页 UI（连接与刷入 / 主题管理 / 内存管理），支持九号车型识别过滤、车辆保存一键直连、独立内存管理与自动云更新。 |
+| **Android（8.0 / API 26 及以上）** | ✅ **已支持（实车主力）** | 下载 `FLOW-TFT-Flasher-1.4.36-bundled.apk` 直接安装；内置 `025F v32 20MHz` 实车验证安全固件，采用 3 页签简洁分页 UI（连接与刷入 / 主题管理 / 内存管理），支持九号车型识别过滤、车辆保存一键直连、独立内存管理与自动云更新。 |
 | **Apple iOS（15.0 及以上）** | ✅ **已适配（原生 SwiftUI 公测版）** | 提供 3 种 `.ipa`（均需侧载 / 巨魔 / 证书签装）：<br>• **`adhoc-hotspot.ipa`**：已封入 `HotspotConfiguration` 权限（适合 **TrollStore 巨魔** 或支持热点权限的证书，可一键加入车机热点）。<br>• **`adhoc.ipa`**：通用 Ad-hoc 签包（无热点权限时自动复制密码并跳转系统 Wi-Fi）。<br>• **`unsigned.ipa`**：未签名包（供 Sideloadly / AltStore / SideStore / 爱思助手 / 个人开发者证书重签）。<br>*注：iOS 版已完成 CI 核心协议单测与编译签名验证，真机 BLE/Wi-Fi 与实车刷入仍待更多车友实测反馈。* |
 
 ---
 
 ## 三、保姆级详细使用教程
 
-### ⚡ 旧版 FLOW15 直接覆盖升级 `60Hz v32`（4 步速览）
+### ⚡ 旧版 FLOW15 / `v1.4.35` 黑屏机直接覆盖升级 `v32 20MHz`（4 步速览）
 
-> 已刷过旧版 FLOW15（如 `drg-full-5`～`drg-full-12`）的车辆**无需回退原厂，也无需重推任何主题包**：
-> 1. **连接车辆并读取版本**：强停「九号出行」后打开 `v1.4.35` 连接车辆，确认仪表型号为 `025F`。
-> 2. **选择 `60Hz v32` 固件**：接通仪表热点后，在刷写区选择内置 **`025F 绯龙斩月 60Hz 丝滑版（v32-pclk28-accel）`**（iOS 点 **「选内置 60Hz v32」**）。
+> 已刷过旧版 FLOW15 或 `v1.4.35`（`28MHz` 黑屏）的车辆**无需回退原厂，也无需重推任何主题包**：
+> 1. **连接车辆并读取版本**：强停「九号出行」后打开 `v1.4.36` 连接车辆（黑屏机用救砖通道/已保存密钥直连），确认仪表型号为 `025F`。
+> 2. **选择 `v32 20MHz` 安全固件**：接通仪表热点后，在刷写区选择内置 **`025F 绯龙斩月 v32 丝滑安全版（v32-pclk20-accel）`**（iOS 点 **「选内置 v32 安全版」**）。
 > 3. **直接覆盖刷写**：核对摘要后开始写入（保持亮屏、勿切走 App），等待进度条至 100%。
-> 4. **重启即用**：仪表自动校验重启后即进入 60Hz 丝滑 UI（原已推送主题直接保留；仅在实况动画异常时补推一次 `drg_live.bin`）。
+> 4. **重启即亮屏**：仪表自动校验重启后恢复原厂 `20MHz` 安全时钟并正常显示（原已推送主题直接保留；仅在实况动画异常时补推一次 `drg_live.bin`）。
 
 ### 步骤 0：刷写前准备与核对（安卓 / 苹果通用）
 
@@ -72,8 +72,8 @@
 ### A. Android（安卓）使用教程
 
 #### 1. 安装工具与云更新
-1. 在 [Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35) 下载 **`FLOW-TFT-Flasher-1.4.35-bundled.apk`**（约 `57.2 MiB`）并安装。
-2. 打开 **FLOW / TFT**（左上角显示 `v1.4.35`；界面分为 **连接与刷入 / 主题管理 / 内存管理** 3 个页签）：
+1. 在 [Releases · `v1.4.36`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.36) 下载 **`FLOW-TFT-Flasher-1.4.36-bundled.apk`**（约 `57.2 MiB`）并安装。
+2. 打开 **FLOW / TFT**（左上角显示 `v1.4.36`；界面分为 **连接与刷入 / 主题管理 / 内存管理** 3 个页签）：
    - 进入 App 后会自动静默检查本仓库最新 Release（连接仪表热点无互联网时不会弹窗报错）；
    - 若有新版，会弹出**更新弹窗并显示完整更新内容、包体积与 SHA-256**，点击「立即下载 APK」或「打开发布页」即可更新，也可勾选「忽略此版本」；
    - 顶部状态卡片右侧随时提供「检查更新」按钮。
@@ -86,8 +86,8 @@
    - 配对成功后 App 以 `AndroidKeyStore` AES-GCM 加密保存专属 `0x5D` 密钥，后续即使黑屏/关机也可免按 `Auto` 直连刷回原厂救砖包。
 4. 配对后自动读取版本并拉起仪表热点 `DIRECT-xxxx`：系统弹窗提示连接到设备 Wi-Fi 时点击 **「连接 / 始终允许」**，若提示无互联网**不要切回流量或家里 Wi-Fi**。
 
-#### 3. 刷入 `025F` 60Hz 丝滑版 `v32-pclk28-accel`
-1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 60Hz 丝滑版（v32-pclk28-accel）`**（旧版 `025C` 历史固件默认折叠，界面更简洁）。
+#### 3. 刷入 `025F` `v32` 丝滑安全版（`20MHz`）
+1. 在 **`03 · 选择仪表固件 OTA`** 中选择内置的 **`025F 绯龙斩月 v32 丝滑安全版（v32-pclk20-accel）`**（旧版 `025C` 历史固件默认折叠，界面更简洁）。
    - ⚠️ **不要误选官方原厂救砖包 `Ninebot_TFT_025F_original_recovery.bin`**（原厂固件没有 UDP `:16869` 主题服务，选它刷入后推主题会出现 `Poll timed out`）。
 2. 核对摘要与 SHA-256，勾选确认核对。
 3. 速度模式建议默认 `TURBO`；若出现较多重传可切换 `STANDARD` 或 `SAFE`。
@@ -115,10 +115,10 @@
 > 原生 SwiftUI 版（`iOS 15.0+`）通过 POSIX BSD Socket 直连车机无外网 Wi-Fi（规避 `Network.framework` 路由异常），核心协议层已完成 `OP_DATA2` 逐包 CRC32、Encryption2 与 Keychain 密钥持久化适配。
 
 #### 1. 下载并安装 `.ipa`
-前往 [Releases · `v1.4.35`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.35)（Android 与 iOS 均已同步升级至 `v1.4.35`）按你的安装方式选择：
-- **TrollStore（巨魔）**：下载 **`FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa`** 直接导入安装（支持一键自动加入车机热点）。
+前往 [Releases · `v1.4.36`](https://github.com/zmnb6/ninebot-tft-dragon-moon/releases/tag/v1.4.36)（Android 与 iOS 均已同步升级至 `v1.4.36`）按你的安装方式选择：
+- **TrollStore（巨魔）**：下载 **`FLOW-TFT-Flasher-1.4.36-adhoc-hotspot.ipa`** 直接导入安装（支持一键自动加入车机热点）。
 - **个人开发者证书（含 Hotspot 权限）**：下载 **`adhoc-hotspot.ipa`** 用签名工具重签安装。
-- **免费 Apple ID / 侧载工具（全能签 / Sideloadly / AltStore / SideStore / 爱思助手等）**：下载 **`FLOW-TFT-Flasher-1.4.35-unsigned.ipa`** 或 **`FLOW-TFT-Flasher-1.4.35-adhoc.ipa`** 重签安装（无热点权限也可正常使用，只是连车机 Wi-Fi 改为自动复制密码 + 跳系统设置手动连接）。
+- **免费 Apple ID / 侧载工具（全能签 / Sideloadly / AltStore / SideStore / 爱思助手等）**：下载 **`FLOW-TFT-Flasher-1.4.36-unsigned.ipa`** 或 **`FLOW-TFT-Flasher-1.4.36-adhoc.ipa`** 重签安装（无热点权限也可正常使用，只是连车机 Wi-Fi 改为自动复制密码 + 跳系统设置手动连接）。
 - 侧载安装后，如系统提示「未受信任的开发者」，请前往 **「设置 → 通用 → VPN 与设备管理」** 信任对应描述文件；iOS 16+ 需开启「开发者模式」。
 
 #### 2. 首次打开授权
@@ -136,7 +136,7 @@
    - ⚠️ 系统若提示「无互联网连接」，请务必选择 **「保持使用无线局域网」**，勿切回蜂窝或家里 Wi-Fi。
 
 #### 4. 刷入固件（卡片 `03`）
-1. 若仪表当前是官方原厂 `025F` 固件（或需要从旧版 FLOW15 直接升级），先在 **`03 · 仪表固件 OTA（TCP :16868）`** 点击 **「选内置 60Hz v32」**。
+1. 若仪表当前是官方原厂 `025F` 固件（或需要从旧版 FLOW15 直接升级），先在 **`03 · 仪表固件 OTA（TCP :16868）`** 点击 **「选内置 v32 安全版」**。
 2. 传输节奏默认 `TURBO`（若信号弱或重传多可切 `STANDARD` / `SAFE`）。
 3. 点击 **「开始刷写已校验固件（不自动续写）」**，保持手机亮屏在前台直至 100% 且仪表自动重启。
 4. 如需刷入外部固件或原厂救砖 `.bin`，点击 **「导入本地 .bin」** 从「文件」App 选择（支持文件共享导入）。
@@ -156,7 +156,7 @@
 
 | 现象 / 报错 | 原因 | 解决办法 |
 | --- | --- | --- |
-| 探测或推主题报 `Poll timed out` | 当前仪表运行的是官方原厂 025F 固件（无 UDP `:16869` 主题服务） | 先在 `03` 卡片选择并刷入 **`60Hz v32`**，重启后再推主题 |
+| 探测或推主题报 `Poll timed out` | 当前仪表运行的是官方原厂 025F 固件（无 UDP `:16869` 主题服务） | 先在 `03` 卡片选择并刷入 **`v32 安全版 (20MHz)`**，重启后再推主题 |
 | 扫描不到车 / 一连就超时 | 「九号出行」后台占用了 BLE 单连接槽位，或停在开机密码页 | 彻底关闭「九号出行」；输入开机密码进入主界面后再连接 |
 | 按 `Auto` 键没反应（跳数字） | 当前停留在开机密码页面 | 完成密码解锁进入仪表首页后再点配对 |
 | `Wi-Fi` 连上后自动断开 | 手机系统自动切回流量/家里 Wi-Fi | 弹窗选「保持连接/始终允许」，安卓暂关「WLAN 助理/智能切换」；iOS 保持在前台并暂关「无线局域网助理」 |
@@ -173,11 +173,11 @@
 
 | 文件 | 大小（Bytes） | SHA-256 | 所在位置 |
 | --- | ---: | --- | --- |
-| `FLOW-TFT-Flasher-1.4.35-bundled.apk` | `59,988,345` | `82aa23f5966fb5498b232eaa45bb4337a209283635c4d6fc7be8a0269f58bc4e` | Release（Android） |
-| `FLOW-TFT-Flasher-1.4.35-unsigned.ipa` | `13,985,440` | `b54e05dbc87300591b04af7e08bbfc18508737cdb4ff8f7ff1f30634bb2b9d58` | Release（iOS 未签名） |
-| `FLOW-TFT-Flasher-1.4.35-adhoc.ipa` | `13,998,173` | `465d5626788aa689d3dfbdb602782a6dfaaaecff5e54d0e077e83826f66bc249` | Release（iOS 通用 Ad-hoc） |
-| `FLOW-TFT-Flasher-1.4.35-adhoc-hotspot.ipa` | `13,998,514` | `366f32ab930accbd2334172861276e75bb62d5f7f38238624759c04d17dfa1c1` | Release（iOS 含热点权限） |
-| `Ninebot_TFT_025F_FLOW15_DRG_60HZ_V32.bin` | `4,213,864` | `5e8c784f930e1645cb216636396d183fba911584eb573fb278d0e63bb947f779` | Release（APK / IPA 已内置） |
+| `FLOW-TFT-Flasher-1.4.36-bundled.apk` | `59,988,346` | `b3db729d94f7738f90b5394cae904620d059253ee8fb565304f2880a717dfdd3` | Release（Android） |
+| `FLOW-TFT-Flasher-1.4.36-unsigned.ipa` | `13,985,478` | `a36f6769bda6f4b67a12e1f5934de2b7a04e359f52322851638a4f6fcea3b208` | Release（iOS 未签名） |
+| `FLOW-TFT-Flasher-1.4.36-adhoc.ipa` | `13,998,192` | `8aadfb4e1402d88ded739a60af2a875ef4a88368baae47014df76a13c11e8e11` | Release（iOS 通用 Ad-hoc） |
+| `FLOW-TFT-Flasher-1.4.36-adhoc-hotspot.ipa` | `13,998,543` | `03ce89fac57aee6c42ed719b243b38a5d5c67795642674141d7a5105ef47eb92` | Release（iOS 含热点权限） |
+| `Ninebot_TFT_025F_FLOW15_DRG_V32_20MHZ.bin` | `4,213,864` | `62521d9bd901eda1af474e2ec8a0017ad89f28b5e392a4722a61ed21a04c703e` | Release（APK / IPA 已内置） |
 | `dragon_moon.ftpk` | `731,677` | `df66c2c87d74e05376f917872526b4649927de9a9dbb4ae96d0050474a1f9f7e` | `themes/` & Release（已内置） |
 | `drg_live.bin` | `6,604,188` | `61174a62cf95954a580551a85220813449582d70723d957b38afe5f58fea2ee0` | Release（APK / IPA 已内置） |
 | `ktm_track.ftpk` | `131,195` | `be80f96f1149e29a1d2573f501df4041cfd828c187dc41ddc8ada9ae5b92033c` | Release（APK / IPA 已内置） |
@@ -185,13 +185,19 @@
 | `eva02.ftpk` | `613,214` | `c5bf8e6f13b1bc39c50d7c803eda768284a8f358711c8857045a1335c133d66d` | Release（APK / IPA 已内置） |
 | `chiikawa_day.ftpk` | `749,393` | `73fdd575d4e142a751b8a7bfd345ebe0437c7c64da544bbe328a6208d1c22a93` | Release（APK / IPA 已内置） |
 | `chiikawa_night.ftpk` | `761,848` | `0232484a532928566a5b8b511bb341a293f8e28e37adf9ebc34eddc7da5a1cda` | Release（APK / IPA 已内置） |
-| `SHA256SUMS.txt` | `1,088` | `f34778b763651d0a6a706fcd384fef3cee9cad2c50a7a81cbe4a94e10396f753` | Release（以上全部 12 项校验清单） |
+| `SHA256SUMS.txt` | `1,089` | `cd288c1f68de67ce8535a2751785b26584bd523e9bb070a5120637b53085cbe7` | Release（以上全部 12 项校验清单） |
 
 > 本公开归档**不包含源代码**，所有二进制成品统一挂在 GitHub Releases。
 
 ---
 
 ## 六、更新记录
+
+### `v1.4.36`（紧急修复版，2026-12-27 · Android & iOS 双端同步 · 已实车验证亮屏）
+- **修复 `v1.4.34` / `v1.4.35` 实车亮背光黑屏**：实车 A/B 定位确认 `28 MHz` 超频像素时钟会导致部分屏幕 IC 无法锁定显示时序（有背光、蓝牙与救砖通道正常但画面全黑）。
+- **恢复原厂 `20 MHz`（`42.97 Hz`）安全时钟**：相对 `v32-pclk28-accel` 仅改 `0x3425b1f8` 单字节（`0x1c → 0x14`），实车刷入已验证正常亮屏；固件重命名为 `Ninebot_TFT_025F_FLOW15_DRG_V32_20MHZ.bin`。
+- **完整保留优化特性**：30fps `drg_live.bin` 实况壁纸、首帧异步解码降争抢、全屏含顶部时间栏加速光效与红色脉冲、底部前/后胎压实时显示。
+- *请所有车友直接使用 `v1.4.36`，不要再刷入 `v1.4.34` / `v1.4.35`。*
 
 ### `v1.4.35`（热修版，2026-12-27 · Android & iOS 双端同步）
 - **修复 `v1.4.34` 内置 `025F v32` 固件包校验报错**：修复因 ZIP 中央目录多算 128 字节偏移导致报 **「校验失败：ZIP 中央目录边界错误」** 的问题（内核 0 改动，已通过安卓/苹果校验器实测）。
